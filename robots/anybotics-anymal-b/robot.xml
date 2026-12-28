@@ -1,0 +1,97 @@
+<!-- ANYbotics ANYmal B as the policy knows it: every link that no leg moves is one trunk, the shapes are what can touch the floor.
+     Every joint is at 0 where the robot stands ready, policy.yaml says what that is in its own file:
+     j0   LF_HAA
+     j1   LF_HFE
+     j2   LF_KFE
+     j3   RF_HAA
+     j4   RF_HFE
+     j5   RF_KFE
+     j6   LH_HAA
+     j7   LH_HFE
+     j8   LH_KFE
+     j9   RH_HAA
+     j10  RH_HFE
+     j11  RH_KFE
+     For MuJoCo 3 and 4. Worked out from the model at https://urdfbase.com/models/anybotics-anymal-b/ -->
+<mujoco>
+  <compiler angle="radian" balanceinertia="true"/>
+  <option timestep=".005" cone="pyramidal" impratio="1" iterations="12" ls_iterations="20" integrator="implicitfast" solver="Newton"/>
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 1" contype="1" conaffinity="0" condim="3" friction=".8 .02 .01"/>
+    <body name="base" pos="0 0 0.442961656">
+      <freejoint name="base_free"/>
+      <inertial pos="0.0025 0 0.0502071" mass="19.2035" fullinertia="0.217374 0.639559 0.624031 0 0 0"/>
+      <geom name="trunk" type="box" size="0.277 0.166 0.1625" pos="0 0 0.0375" contype="0" conaffinity="1" condim="3" friction=".8 .02 .01"/>
+      <body name="b1" pos="0.277 0.116 0">
+        <joint name="j0" type="hinge" axis="1 0 0" range="-1.05 1.05" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+        <inertial pos="0.0645163 -0.0037871 -0.000152184" mass="1.42462" fullinertia="0.00243023 0.00230257 0.00198067 -0.000015302 -0.0000218191 0.0000264733999"/>
+        <body name="b2" pos="0.0635 0.041 0">
+          <joint name="j1" type="hinge" axis="0 1 0" range="-2.4 2.19368084" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+          <inertial pos="-0.176558112 0.0542266 -0.122017586" mass="1.63498" fullinertia="0.00601461637 0.0120644 0.00851641363 -0.00110258428 -0.00461337686 -0.00087521296"/>
+          <body name="b3" pos="-0.203049767 0.109 -0.145845096">
+            <joint name="j2" type="hinge" axis="0 1 0" range="-1.4 1.38912056" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+            <inertial pos="0.103181695 -0.0132494 -0.130290179" mass="0.472163" fullinertia="0.00906673884 0.0115785 0.00274852115 0.000179113591 0.00408238811 -0.000455301597"/>
+            <geom name="knee0" type="sphere" size="0.0265776994" pos="0 0 0" contype="0" conaffinity="1" condim="3" friction=".8 .02 .01"/>
+            <geom name="toe0" type="sphere" size="0.031" pos="0.167290097 -0.02 -0.26611656" contype="0" conaffinity="1" condim="3" friction=".8 .02 .01"/>
+          </body>
+        </body>
+      </body>
+      <body name="b4" pos="0.277 -0.116 0">
+        <joint name="j3" type="hinge" axis="1 0 0" range="-1.05 1.05" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+        <inertial pos="0.0645163 0.0037871 -0.000152184" mass="1.42462" fullinertia="0.00243023 0.00230257 0.00198067 0.000015302 -0.0000218191 -0.0000264733999"/>
+        <body name="b5" pos="0.0635 -0.041 0">
+          <joint name="j4" type="hinge" axis="0 1 0" range="-2.4 2.19368084" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+          <inertial pos="-0.176558112 -0.0542266 -0.122017586" mass="1.63498" fullinertia="0.00601461637 0.0120644 0.00851641363 0.00110258428 -0.00461337686 0.00087521296"/>
+          <body name="b6" pos="-0.203049767 -0.109 -0.145845096">
+            <joint name="j5" type="hinge" axis="0 1 0" range="-1.4 1.38912056" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+            <inertial pos="0.103181695 0.0132494 -0.130290179" mass="0.472163" fullinertia="0.00906673884 0.0115785 0.00274852115 -0.000179113591 0.00408238811 0.000455301597"/>
+            <geom name="knee1" type="sphere" size="0.0265776994" pos="0 0 0" contype="0" conaffinity="1" condim="3" friction=".8 .02 .01"/>
+            <geom name="toe1" type="sphere" size="0.031" pos="0.167290097 0.02 -0.26611656" contype="0" conaffinity="1" condim="3" friction=".8 .02 .01"/>
+          </body>
+        </body>
+      </body>
+      <body name="b7" pos="-0.277 0.116 0">
+        <joint name="j6" type="hinge" axis="1 0 0" range="-1.05 1.05" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+        <inertial pos="-0.0645163 -0.0037871 -0.000152184" mass="1.42462" fullinertia="0.00243023 0.00230257 0.00198067 0.000015302 0.0000218191 0.0000264733999"/>
+        <body name="b8" pos="-0.0635 0.041 0">
+          <joint name="j7" type="hinge" axis="0 1 0" range="-2.4 2.19368084" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+          <inertial pos="-0.172010113 0.0542266 -0.128349441" mass="1.63498" fullinertia="0.00546914036 0.0120644 0.00906188964 -0.00118148194 -0.00442956336 -0.00076536936"/>
+          <body name="b9" pos="-0.203049767 0.109 -0.145845096">
+            <joint name="j8" type="hinge" axis="0 1 0" range="-1.30870947 1.38912056" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+            <inertial pos="0.0726813345 -0.0132494 -0.149463763" mass="0.472163" fullinertia="0.00712548302 0.0115785 0.00468977698 0.000332650145 0.00501624316 -0.000358785586"/>
+            <geom name="knee2" type="sphere" size="0.0265776994" pos="0 0 0" contype="0" conaffinity="1" condim="3" friction=".8 .02 .01"/>
+            <geom name="toe2" type="sphere" size="0.031" pos="0.167290097 -0.02 -0.26611656" contype="0" conaffinity="1" condim="3" friction=".8 .02 .01"/>
+          </body>
+        </body>
+      </body>
+      <body name="b10" pos="-0.277 -0.116 0">
+        <joint name="j9" type="hinge" axis="1 0 0" range="-1.05 1.05" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+        <inertial pos="-0.0645163 0.0037871 -0.000152184" mass="1.42462" fullinertia="0.00243023 0.00230257 0.00198067 -0.000015302 0.0000218191 -0.0000264733999"/>
+        <body name="b11" pos="-0.0635 -0.041 0">
+          <joint name="j10" type="hinge" axis="0 1 0" range="-2.4 2.19368084" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+          <inertial pos="-0.172010113 -0.0542266 -0.128349441" mass="1.63498" fullinertia="0.00546914036 0.0120644 0.00906188964 0.00118148194 -0.00442956336 0.00076536936"/>
+          <body name="b12" pos="-0.203049767 -0.109 -0.145845096">
+            <joint name="j11" type="hinge" axis="0 1 0" range="-1.30870947 1.38912056" limited="true" damping="1.0047307" frictionloss="0.290816193" armature="0.0016"/>
+            <inertial pos="0.0726813345 0.0132494 -0.149463763" mass="0.472163" fullinertia="0.00712548302 0.0115785 0.00468977698 -0.00033264885 0.00501624316 0.000358784009"/>
+            <geom name="knee3" type="sphere" size="0.0265776994" pos="0 0 0" contype="0" conaffinity="1" condim="3" friction=".8 .02 .01"/>
+            <geom name="toe3" type="sphere" size="0.031" pos="0.167290097 0.02 -0.26611656" contype="0" conaffinity="1" condim="3" friction=".8 .02 .01"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <general name="j0" joint="j0" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+    <general name="j1" joint="j1" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+    <general name="j2" joint="j2" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+    <general name="j3" joint="j3" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+    <general name="j4" joint="j4" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+    <general name="j5" joint="j5" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+    <general name="j6" joint="j6" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+    <general name="j7" joint="j7" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+    <general name="j8" joint="j8" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+    <general name="j9" joint="j9" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+    <general name="j10" joint="j10" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+    <general name="j11" joint="j11" gaintype="fixed" biastype="affine" gainprm="116.326477" biasprm="0 -116.326477 -2.34437164" forcelimited="true" forcerange="-40 40"/>
+  </actuator>
+</mujoco>
