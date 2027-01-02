@@ -68,7 +68,7 @@ It hears a gyro, the direction of gravity, the joints, its own last answer, the 
 These robots live at [urdfbase.com](https://urdfbase.com), robot simulation in a browser:
 
 - [teach your own robot dog or humanoid to walk](https://urdfbase.com/reinforcement-learning-robotics/), with 500 copies of it practising at once and no GPU
-- [walk 15 humanoids](https://urdfbase.com/humanoid-robot-simulator/), among them Unitree G1 and H1, and push them over
+- [the same for humanoids](https://github.com/urdfbase/humanoid-locomotion-policy): one policy, 27 of them, Unitree G1 and H1, Apollo and Atlas among them
 - [look inside a URDF](https://urdfbase.com/viewer/) and [repair it](https://urdfbase.com/urdf-editor/), or [convert it](https://urdfbase.com/convert/) to MJCF, SDF and USD
 - [have your robot taught by us](https://urdfbase.com/robot-training-service/), if you build robots
 
