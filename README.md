@@ -19,7 +19,7 @@ python play.py boston-dynamics-spot --see    # Spot, in the viewer of MuJoCo
 
 ## How well it walks
 
-Every robot got fifteen orders, each from standing still and out of a walk, and then sixteen shoves of 1 m/s out of eight directions. All in MuJoCo, on a flat floor. 445 of 450 walks passed, and 224 of 240 shoves were stood.
+Every robot got fifteen orders, each from standing still and out of a walk, and then sixteen shoves of 1 m/s out of eight directions. All in MuJoCo, on a flat floor. 440 of 450 walks passed, and 223 of 240 shoves were stood.
 
 | Robot | Weight | Top speed | Walks passed | Off the speed it was told | Shoves stood |
 |---|---|---|---|---|---|
@@ -30,7 +30,7 @@ Every robot got fifteen orders, each from standing still and out of a walk, and 
 | Unitree Go2 | 15.2 kg | 1.15 m/s | 30 of 30 | 0.03 m/s | 16 of 16 |
 | Unitree As2 \* | 17.6 kg | 1.04 m/s | 30 of 30 | 0.10 m/s | 16 of 16 |
 | Unitree AlienGo | 24.9 kg | 1.35 m/s | 30 of 30 | 0.09 m/s | 14 of 16 |
-| Unitree Laikago \* | 25.2 kg | 1.39 m/s | 25 of 30 | 0.28 m/s | 7 of 16 |
+| Unitree Laikago \* | 25.2 kg | 1.52 m/s | 20 of 30 | 0.24 m/s | 6 of 16 |
 | ANYbotics ANYmal B | 33.3 kg | 1.49 m/s | 30 of 30 | 0.13 m/s | 16 of 16 |
 | Unitree A2 \* | 40.1 kg | 1.40 m/s | 30 of 30 | 0.08 m/s | 16 of 16 |
 | ANYbotics ANYmal C \* | 45.0 kg | 1.17 m/s | 30 of 30 | 0.13 m/s | 16 of 16 |
