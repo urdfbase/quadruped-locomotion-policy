@@ -6,7 +6,7 @@ A quadruped locomotion policy that is not made for one robot. The same small net
 
 It works because the network never hears metres or kilograms. Speeds, joints and orders come to it in the measure of the robot it is on, so a big dog and a small one feel alike.
 
-**[Try it in your browser](https://urdfbase.com/robot-dog-simulator/)**: pick a dog, steer it, shove it, or open your own URDF. Nothing to install.
+**[Try it in your browser](https://urdfbase.com/robot-dog-simulator/)**: pick a dog, steer it, shove it, or open your own URDF. Nothing to install. All 44 robots on one page: [the simulator on Hugging Face](https://huggingface.co/spaces/urdfbase/robot-simulator).
 
 ## Run it
 
