@@ -1,0 +1,52 @@
+# What the network of this robot hears, and what its answers mean.
+# One network for all of them: https://huggingface.co/urdfbase/quadruped-locomotion-policy
+# Metres, radians, seconds, newton metres. x is ahead, y to the left, z up.
+
+robot: "DEEP Robotics X30"
+legs: 4
+policy: ../../policy.onnx    # obs [n, 47] -> actions [n, 12]
+model: robot.xml
+rate: 50               # answers a second
+timestep: 0.005        # s, one step of the physics it was taught in: four to an answer
+
+# Every robot hears speeds in its own measure: m/s are divided by this, rad/s multiplied.
+speed_scale: 1.200424073181702
+
+# What it hears, in this order. Times the scale.
+observations:
+  - {name: base_ang_vel,      size:  3, scale: 0.3001060182954255}     # rad/s about the trunk's own x, y and z: a gyro
+  - {name: projected_gravity, size:  3, scale: 1}                      # where down is, seen from the trunk: 0 0 -1 when it is upright
+  - {name: velocity_command,  size:  3, scale: 1}                      # ahead, left, turning: see command, the speed scale is in it already
+  - {name: joint_pos,         size: 12, scale: 1}                      # sign * (angle - default), in the order of joints
+  - {name: joint_vel,         size: 12, scale: 0.0600212036590851}     # sign * speed
+  - {name: last_action,       size: 12, scale: 1}                      # its own last answer, after the clip
+  - {name: phase,             size:  2, scale: 1}                      # sine and cosine of the metronome, 0 0 while it stands
+
+# What becomes of its answers: joint = default + sign * (scale * answer).
+actions: {clip: 10, scale: 0.25}
+
+# The most it was taught to be told, and how much of it may change from one answer to the next.
+# In the measure of the network: here 1.4405 m/s ahead and 0.99965 rad/s.
+command: {ahead: [-1, 1.2], left: [-0.5, 0.5], turn: [-1.2, 1.2], change: 0.05}
+
+# The metronome, steps a second. It runs while the command is longer than `from`.
+phase: {hz: 2.1659012494715704, from: 0.1}
+
+# Which link of your file the trunk is, and how far it is turned about the vertical for x to be ahead.
+trunk: {link: "TORSO", yaw: 0}
+
+# The motors in the order of the network. name is in robot.xml, joint in your own file; default is where that joint
+# stands ready. The motor is a spring and a damper: torque = kp * (goal - angle) - kd * speed, up to effort.
+joints:
+  - {name: j0, joint: "FL_HipX_joint", sign: -1, default: -0.00016, kp: 211.75, kd: 4.4483, effort: 84}
+  - {name: j1, joint: "FL_HipY_joint", sign: -1, default: -0.80941, kp: 211.75, kd: 4.4483, effort: 84}
+  - {name: j2, joint: "FL_Knee_joint", sign: -1, default: 1.5033, kp: 211.75, kd: 4.4483, effort: 150}
+  - {name: j3, joint: "FR_HipX_joint", sign: -1, default: 0.00016, kp: 211.75, kd: 4.4483, effort: 84}
+  - {name: j4, joint: "FR_HipY_joint", sign: -1, default: -0.80941, kp: 211.75, kd: 4.4483, effort: 84}
+  - {name: j5, joint: "FR_Knee_joint", sign: -1, default: 1.5033, kp: 211.75, kd: 4.4483, effort: 150}
+  - {name: j6, joint: "HL_HipX_joint", sign: -1, default: -0.00016, kp: 211.75, kd: 4.4483, effort: 84}
+  - {name: j7, joint: "HL_HipY_joint", sign: -1, default: -0.80941, kp: 211.75, kd: 4.4483, effort: 84}
+  - {name: j8, joint: "HL_Knee_joint", sign: -1, default: 1.5033, kp: 211.75, kd: 4.4483, effort: 150}
+  - {name: j9, joint: "HR_HipX_joint", sign: -1, default: 0.00016, kp: 211.75, kd: 4.4483, effort: 84}
+  - {name: j10, joint: "HR_HipY_joint", sign: -1, default: -0.80941, kp: 211.75, kd: 4.4483, effort: 84}
+  - {name: j11, joint: "HR_Knee_joint", sign: -1, default: 1.5033, kp: 211.75, kd: 4.4483, effort: 150}

@@ -1,4 +1,4 @@
-"""The policy and the fifteen robots it walks: everything play.py and exam.py share.
+"""The policy and the seventeen robots it walks: everything play.py and exam.py share.
 
 `Policy` is the part to take along: what the robot feels goes in, where its
 twelve joints are to go comes out, fifty times a second. All its numbers are in

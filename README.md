@@ -1,8 +1,8 @@
-# One policy, 15 robot dogs
+# One policy, 17 robot dogs
 
-![Fifteen robot dogs walking on one network](fifteen.gif)
+![Seventeen robot dogs walking on one network](dogs.gif)
 
-A quadruped locomotion policy that is not made for one robot. The same small network walks a Unitree Go2, a B2, a Boston Dynamics Spot, an ANYmal and eleven more, from 11 kg to 75 kg. Nothing is tuned by hand for any of them, and six it had never met in training.
+A quadruped locomotion policy that is not made for one robot. The same small network walks a Unitree Go2, a B2, a Boston Dynamics Spot, an ANYmal and thirteen more, from 11 kg to 75 kg. Nothing is tuned by hand for any of them.
 
 It works because the network never hears metres or kilograms. Speeds, joints and orders come to it in the measure of the robot it is on, so a big dog and a small one feel alike.
 
@@ -19,27 +19,27 @@ python play.py boston-dynamics-spot --see    # Spot, in the viewer of MuJoCo
 
 ## How well it walks
 
-Every robot got fifteen orders, each from standing still and out of a walk, and then sixteen shoves of 1 m/s out of eight directions. All in MuJoCo, on a flat floor. 440 of 450 walks passed, and 223 of 240 shoves were stood.
+Every robot got fifteen orders, each from standing still and out of a walk, and then sixteen shoves of 1 m/s out of eight directions. All in MuJoCo, on a flat floor. 510 of 510 walks passed, and 269 of 272 shoves were stood.
 
 | Robot | Weight | Top speed | Walks passed | Off the speed it was told | Shoves stood |
 |---|---|---|---|---|---|
-| Google Barkour v0 \* | 11.5 kg | 1.03 m/s | 30 of 30 | 0.04 m/s | 16 of 16 |
-| Unitree A1 | 12.5 kg | 1.16 m/s | 30 of 30 | 0.06 m/s | 15 of 16 |
-| Unitree Go1 \* | 12.7 kg | 1.16 m/s | 30 of 30 | 0.04 m/s | 14 of 16 |
-| Google Barkour vB | 14.5 kg | 1.25 m/s | 30 of 30 | 0.08 m/s | 16 of 16 |
-| Unitree Go2 | 15.2 kg | 1.15 m/s | 30 of 30 | 0.03 m/s | 16 of 16 |
-| Unitree As2 \* | 17.6 kg | 1.04 m/s | 30 of 30 | 0.10 m/s | 16 of 16 |
-| Unitree AlienGo | 24.9 kg | 1.35 m/s | 30 of 30 | 0.09 m/s | 14 of 16 |
-| Unitree Laikago \* | 25.2 kg | 1.52 m/s | 20 of 30 | 0.24 m/s | 6 of 16 |
-| ANYbotics ANYmal B | 33.3 kg | 1.49 m/s | 30 of 30 | 0.13 m/s | 16 of 16 |
-| Unitree A2 \* | 40.1 kg | 1.40 m/s | 30 of 30 | 0.08 m/s | 16 of 16 |
-| ANYbotics ANYmal C \* | 45.0 kg | 1.17 m/s | 30 of 30 | 0.13 m/s | 16 of 16 |
-| Boston Dynamics Spot | 50.3 kg | 1.59 m/s | 30 of 30 | 0.13 m/s | 14 of 16 |
-| ANYbotics ANYmal D | 57.0 kg | 1.47 m/s | 30 of 30 | 0.13 m/s | 16 of 16 |
-| Unitree B1 | 62.6 kg | 1.64 m/s | 30 of 30 | 0.10 m/s | 16 of 16 |
-| Unitree B2 | 74.6 kg | 1.55 m/s | 30 of 30 | 0.09 m/s | 16 of 16 |
-
-\* not in training. Laikago is the weak one: it needs lessons of its own.
+| Google Barkour v0 | 11.5 kg | 1.19 m/s | 30 of 30 | 0.03 m/s | 16 of 16 |
+| DEEP Robotics Lite3 | 11.9 kg | 1.25 m/s | 30 of 30 | 0.04 m/s | 16 of 16 |
+| Unitree A1 | 12.5 kg | 1.26 m/s | 30 of 30 | 0.06 m/s | 16 of 16 |
+| Unitree Go1 | 12.7 kg | 1.30 m/s | 30 of 30 | 0.04 m/s | 15 of 16 |
+| Google Barkour vB | 14.5 kg | 1.31 m/s | 30 of 30 | 0.07 m/s | 16 of 16 |
+| Unitree Go2 | 15.2 kg | 1.29 m/s | 30 of 30 | 0.04 m/s | 16 of 16 |
+| Unitree As2 | 17.6 kg | 1.09 m/s | 30 of 30 | 0.08 m/s | 16 of 16 |
+| Unitree AlienGo | 24.9 kg | 1.37 m/s | 30 of 30 | 0.05 m/s | 16 of 16 |
+| Unitree Laikago | 25.2 kg | 1.31 m/s | 30 of 30 | 0.07 m/s | 14 of 16 |
+| ANYbotics ANYmal B | 33.3 kg | 1.43 m/s | 30 of 30 | 0.08 m/s | 16 of 16 |
+| Unitree A2 | 40.1 kg | 1.26 m/s | 30 of 30 | 0.07 m/s | 16 of 16 |
+| ANYbotics ANYmal C | 45.0 kg | 1.06 m/s | 30 of 30 | 0.29 m/s | 16 of 16 |
+| Boston Dynamics Spot | 50.3 kg | 1.40 m/s | 30 of 30 | 0.08 m/s | 16 of 16 |
+| DEEP Robotics X30 | 55.8 kg | 1.42 m/s | 30 of 30 | 0.05 m/s | 16 of 16 |
+| ANYbotics ANYmal D | 57.0 kg | 1.37 m/s | 30 of 30 | 0.09 m/s | 16 of 16 |
+| Unitree B1 | 62.6 kg | 1.64 m/s | 30 of 30 | 0.07 m/s | 16 of 16 |
+| Unitree B2 | 74.6 kg | 1.44 m/s | 30 of 30 | 0.07 m/s | 16 of 16 |
 
 `python exam.py` measures the table again.
 
@@ -76,7 +76,15 @@ We are teaching them more: running, getting up, stairs.
 
 ## How it was taught
 
-PPO in MuJoCo on nine of the robots at once: Go2, A1, AlienGo, B1, B2, ANYmal B and D, Spot and Barkour vB. Masses, motors, friction and loads were varied, and the robots were shoved while they learned.
+PPO in MuJoCo on all seventeen at once. Masses, motors, friction and loads were varied, and the robots were shoved while they learned.
+
+Does it walk a robot it has never met? Version 1 is the answer to that: it was taught on nine of these robots and walked the other eight, too, 230 of 240 walks. It is still here under the tag `v1.0`.
+
+## What changed
+
+**2.0, 2 January 2027.** Taught on with all seventeen robots in class. Every walk in the table passes now, and it keeps to the speed it is told better on thirteen of them. New: DEEP Robotics Lite3 and X30. Laikago stands on its whole foot and no longer falls: 30 of 30 walks, where version 1 passed 20. ANYmal C got slower than it is told, see the table. Inputs and outputs are the same, so a program written for 1.0 runs on.
+
+**1.0, 28 December 2026.** Nine robots in class, fifteen in the table.
 
 ## Licence
 
